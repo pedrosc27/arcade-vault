@@ -48,3 +48,6 @@ Settings in `next.config.ts` that affect how code must be written:
 - `cacheComponents: true`: caching is opt-in through `use cache`. Uncached or request-time data must be read inside a `<Suspense>` boundary. Client navigation hides previous routes with React `<Activity>` instead of unmounting them, so component state survives navigation while effects are cleaned up and recreated.
 - `partialPrefetching: true`: links prefetch only the static parts of a route by default; a segment can override this with its `prefetch` export.
 - Tailwind CSS 4 runs through the `@tailwindcss/turbopack` loader rule, so there is no PostCSS config. There is no `tailwind.config` either: theme tokens are defined in `app/globals.css` under `@theme inline`.
+
+## Skills
+Usa siempre /frontend-design para diseñar la interfaz del usuario.
