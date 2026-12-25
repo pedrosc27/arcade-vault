@@ -1,6 +1,6 @@
 # SPEC 01 — Pantallas del MVP (solo parte visual)
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** —
 > **Fecha:** 2026-12-24
 > **Objetivo:** Portar a rutas de Next.js las cinco pantallas de `references/templates/` como réplica visual fiel, sin implementar ningún juego.
