@@ -1,16 +1,25 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useId, useLayoutEffect, useState, type SubmitEvent } from "react";
 import { clearSession, saveSession } from "@/lib/session";
 
+type Tab = "in" | "up";
+
 const EMPTY = { user: "", email: "", password: "" };
 
-/** Simulated access: any data is accepted, and only the user name is stored. */
+/** Opens the sign-up tab at `/login?tab=up`, and the sign-in tab at any other URL. */
 export function AuthForm() {
+  const tab: Tab = useSearchParams().get("tab") === "up" ? "up" : "in";
+  // The key starts the form over when the URL asks for the other tab.
+  return <AuthCard key={tab} initialTab={tab} />;
+}
+
+/** Simulated access: any data is accepted, and only the user name is stored. */
+function AuthCard({ initialTab }: { initialTab: Tab }) {
   const router = useRouter();
   const id = useId();
-  const [tab, setTab] = useState<"in" | "up">("in");
+  const [tab, setTab] = useState(initialTab);
   const [fields, setFields] = useState(EMPTY);
 
   // Next.js hides this route instead of unmounting it, so without this cleanup
@@ -18,9 +27,9 @@ export function AuthForm() {
   useLayoutEffect(() => {
     return () => {
       setFields(EMPTY);
-      setTab("in");
+      setTab(initialTab);
     };
-  }, []);
+  }, [initialTab]);
 
   const field = (name: keyof typeof EMPTY) => ({
     id: `${id}-${name}`,
@@ -33,12 +42,12 @@ export function AuthForm() {
     e.preventDefault();
     saveSession(fields.user);
     setFields(EMPTY);
-    router.push("/");
+    router.push("/games");
   };
 
   const playAsGuest = () => {
     clearSession();
-    router.push("/");
+    router.push("/games");
   };
 
   return (

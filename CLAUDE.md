@@ -6,7 +6,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Arcade Vault: a platform for playing games online and competing for the highest score. The app is still the unmodified `create-next-app` starter (a single `/` route); no game, scoring, backend, or persistence code exists yet. The intended UI exists as a prototype in `references/templates/` (see below).
+Arcade Vault: a platform for playing games online and competing for the highest score. The app is a visual mockup of the product, ported from the prototype in `references/templates/` (see below). No playable game, real scoring, or backend exists yet: leaderboards and home page figures are made up, and login accepts anything and only stores the user name in `localStorage` (`av_user`).
+
+Routes:
+
+- `/`: home page
+- `/games`: game library, with search and category filter
+- `/games/[id]`: game detail and leaderboard
+- `/games/[id]/play`: player screen, still static
+- `/hall-of-fame`: hall of fame
+- `/login`: access form; `/login?tab=up` opens the sign-up tab
+
+UI components live in `components/`; the game catalog, the fake scores and the session live in `lib/`.
 
 ## Commands
 
@@ -20,7 +31,7 @@ npx tsc --noEmit    # type check only
 
 No test runner is configured.
 
-`npm run lint` currently fails with 10 errors, all in `references/templates/*.jsx` (globals such as `React` that ESLint cannot see). Use `npx eslint app` to check application code only.
+`npm run lint` currently fails with 18 errors, all in the `.jsx` files under `references/templates/` (globals such as `React` that ESLint cannot see). Use `npx eslint app components lib` to check application code only.
 
 ## Spec-driven workflow
 
@@ -38,6 +49,7 @@ A standalone Spanish-language mockup of the whole product, for reference only: t
 - `data.jsx` defines the game catalog, the categories and `seededScores`, which generates fake leaderboards.
 - `styles.css` holds the neon/CRT theme: color and font tokens in `:root`, and game covers drawn in pure CSS (`cover-*` classes).
 - Behavior is simulated: the player screen increments the score at random, login accepts anything, and `av_user` and `av_scores` live in `localStorage`. Saved scores are never read back into the leaderboards.
+- `home-about/` is a later version of the prototype that adds the home page (`home.jsx`, ported to `/`) and an "Acerca de" page (`about.jsx`, not ported yet), with its own `nav.jsx` and `styles.css`.
 
 ## Architecture
 

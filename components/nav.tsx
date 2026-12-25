@@ -17,8 +17,9 @@ export function Nav() {
     "aria-current": pathname === href ? ("page" as const) : undefined,
     onClick: close,
   });
+  const home = linkProps("/", pathname === "/");
   // The game detail and player screens belong to the library section.
-  const library = linkProps("/", pathname === "/" || pathname.startsWith("/games/"));
+  const library = linkProps("/games", pathname === "/games" || pathname.startsWith("/games/"));
   const hallOfFame = linkProps("/hall-of-fame", pathname === "/hall-of-fame");
   const login = linkProps("/login", pathname === "/login");
 
@@ -32,6 +33,7 @@ export function Nav() {
           </div>
         </Link>
         <div className="links">
+          <Link {...home}>Inicio</Link>
           <Link {...library}>Biblioteca</Link>
           <Link {...hallOfFame}>Salón de la Fama</Link>
         </div>
@@ -66,6 +68,7 @@ export function Nav() {
         <div className="pixel neon-cyan" style={{ fontSize: 11, marginBottom: 16 }}>
           MENÚ
         </div>
+        <Link {...home}>Inicio</Link>
         <Link {...library}>Biblioteca</Link>
         <Link {...hallOfFame}>Salón de la Fama</Link>
         <Link {...login}>{user ? "Cuenta" : "Iniciar Sesión"}</Link>
