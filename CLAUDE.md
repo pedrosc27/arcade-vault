@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Arcade Vault: a platform for playing games online and competing for the highest score. The app is a visual mockup of the product, ported from the prototype in `references/templates/` (see below). No playable game, real scoring, or backend exists yet: leaderboards and home page figures are made up, and login accepts anything and only stores the user name in `localStorage` (`av_user`).
+Arcade Vault: a platform for playing games online and competing for the highest score. The app is a visual mockup of the product, ported from the prototype in `references/templates/` (see below). No playable game or real scoring exists yet. The only backend is the contact form on `/about`, which emails the team through Resend; nothing is stored in a database. Leaderboards and home page figures are made up, and login accepts anything and only stores the user name in `localStorage` (`av_user`).
 
 Routes:
 
@@ -15,9 +15,20 @@ Routes:
 - `/games/[id]`: game detail and leaderboard
 - `/games/[id]/play`: player screen, still static
 - `/hall-of-fame`: hall of fame
+- `/about`: about page and contact form
 - `/login`: access form; `/login?tab=up` opens the sign-up tab
 
 UI components live in `components/`; the game catalog, the fake scores and the session live in `lib/`.
+
+## Environment variables
+
+The contact form (`app/about/actions.ts`) reads these on the server only. Copy `.env.example` to `.env.local` and fill them in; never give them the `NEXT_PUBLIC_` prefix.
+
+- `RESEND_API_KEY`: Resend API key
+- `CONTACT_FROM_EMAIL`: sender. `onboarding@resend.dev` only delivers to the email address of the Resend account
+- `CONTACT_TO_EMAIL`: inbox that receives the messages
+
+Without them the build still passes, but every message fails with the general error notice and the server logs the cause.
 
 ## Commands
 
@@ -49,7 +60,7 @@ A standalone Spanish-language mockup of the whole product, for reference only: t
 - `data.jsx` defines the game catalog, the categories and `seededScores`, which generates fake leaderboards.
 - `styles.css` holds the neon/CRT theme: color and font tokens in `:root`, and game covers drawn in pure CSS (`cover-*` classes).
 - Behavior is simulated: the player screen increments the score at random, login accepts anything, and `av_user` and `av_scores` live in `localStorage`. Saved scores are never read back into the leaderboards.
-- `home-about/` is a later version of the prototype that adds the home page (`home.jsx`, ported to `/`) and an "Acerca de" page (`about.jsx`, not ported yet), with its own `nav.jsx` and `styles.css`.
+- `home-about/` is a later version of the prototype that adds the home page (`home.jsx`, ported to `/`) and an "Acerca de" page (`about.jsx`, ported to `/about`), with its own `nav.jsx` and `styles.css`.
 
 ## Architecture
 

@@ -21,6 +21,7 @@ export function Nav() {
   // The game detail and player screens belong to the library section.
   const library = linkProps("/games", pathname === "/games" || pathname.startsWith("/games/"));
   const hallOfFame = linkProps("/hall-of-fame", pathname === "/hall-of-fame");
+  const about = linkProps("/about", pathname === "/about");
   const login = linkProps("/login", pathname === "/login");
 
   return (
@@ -36,6 +37,7 @@ export function Nav() {
           <Link {...home}>Inicio</Link>
           <Link {...library}>Biblioteca</Link>
           <Link {...hallOfFame}>Salón de la Fama</Link>
+          <Link {...about}>Acerca de</Link>
         </div>
         <div className="spacer" />
         <div className="coin-counter">
@@ -71,6 +73,7 @@ export function Nav() {
         <Link {...home}>Inicio</Link>
         <Link {...library}>Biblioteca</Link>
         <Link {...hallOfFame}>Salón de la Fama</Link>
+        <Link {...about}>Acerca de</Link>
         <Link {...login}>{user ? "Cuenta" : "Iniciar Sesión"}</Link>
         <div style={{ flex: 1 }} />
         <div
