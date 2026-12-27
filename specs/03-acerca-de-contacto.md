@@ -1,6 +1,6 @@
 # SPEC 03 — Acerca de y formulario de contacto
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-26
 > **Objetivo:** Portar la pantalla "Acerca de" de `references/templates/home-about/` a `/about` como réplica visual fiel, con un formulario de contacto que envía un correo real al equipo mediante Resend.
